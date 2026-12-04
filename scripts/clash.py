@@ -286,8 +286,12 @@ def cmd_close(cfg, args):
 def cmd_memory(cfg, args):
     m = api_first_line(cfg, '/memory')
     if isinstance(m, dict):
-        return {'inuse': human(m.get('inuse', 0)),
-                'oslimit': human(m.get('oslimit', 0))}
+        out = {'inuse': human(m.get('inuse', 0)),
+               'oslimit': human(m.get('oslimit', 0))}
+        if out['inuse'] == '0 B' and out['oslimit'] == '0 B':
+            print('注：内核未上报内存数据。开源版 mihomo 的 /memory 恒返回 0，'
+                  '只有 premium 版才有真实值；这不是脚本或配置出错。', file=sys.stderr)
+        return out
     return {'raw': m}
 
 

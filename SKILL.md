@@ -73,6 +73,8 @@ python3 <skill_dir>/scripts/clash.py <子命令> [参数]
 
 - **`/memory` 是流式接口**：持续推送快照永不结束，普通 `urlopen().read()` 会挂住直到超时（表现为命令卡死数分钟）。脚本已用 `api_first_line()` 只读第一帧后立即断开——**不要**改回普通读取。
 - `/traffic` 同样是流式接口（未实现），如需实时流量要用 WebSocket/SSE 客户端。
+- **`memory` 在开源版恒为 0 B**：`/memory` 接口只有 premium 内核才上报真实数据，开源版返回
+  `inuse: 0` / `oslimit: 0`。脚本现在会在 stderr 打一行说明，避免被当成脚本或配置出错。
 - 该实例 `/connections` 返回 `connections:null`（连接统计被关闭），脚本已优雅降级；若以后开启统计会自动显示 TOP 连接。
 - 切换节点对 `Selector`/`URLTest`/`Fallback`/`LoadBalance`/`Relay` 组有效；纯 `Direct`/`Reject` 组不可切。
 - 延迟测试的默认 URL 是 `http://www.gstatic.com/generate_204`；免费节点对谷歌系超时属正常，可用 `--url` 换测试目标。
