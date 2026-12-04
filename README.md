@@ -1,6 +1,9 @@
 # qwenpaw-clash-skills
 
-QwenPaw agent 的 **Clash / Mihomo 内核控制** skill。通过 external controller REST API 操作代理内核：查版本/配置、列代理组与节点、**切换节点**、测延迟、查规则/连接/内存、切全局模式、断开连接。
+> 与宿主无关：只在 QwenPaw 上开发/验证过，但脚本不依赖任何 agent SDK，
+> 拷到任何支持 Agent Skills 约定的宿主（DeepSeek Harness、Claude Code、Codex 等）都能用。
+
+**Clash / Mihomo 内核控制** skill，与宿主无关。通过 external controller REST API 操作代理内核：查版本/配置、列代理组与节点、**切换节点**、测延迟、查规则/连接/内存、切全局模式、断开连接。
 
 纯 Python 标准库（urllib）实现，**零第三方依赖**，输出 JSON。
 
@@ -12,13 +15,18 @@ QwenPaw agent 的 **Clash / Mihomo 内核控制** skill。通过 external contro
 
 ## 安装
 
-把仓库根目录复制到 QwenPaw 工作区的 `skills/` 下：
+本仓库是一个**与宿主无关**的 Agent Skill 包：`SKILL.md` 是指令，`scripts/clash.py` 是可独立运行的 CLI，
+不 import 任何 agent SDK，核心逻辑只用 Python 标准库。
 
 ```bash
-cp -r qwenpaw-clash-skills /path/to/qwenpaw/workspaces/default/skills/clash
+git clone https://github.com/BUGJI/qwenpaw-clash-skills
+cp -r qwenpaw-clash-skills ~/skills/clash          # 目录名用 clash
 ```
 
-QwenPaw 自动发现并注册（agent 配置里启用 clash skill 即可）。
+只要宿主支持 Agent Skills 约定（`skills/<name>/SKILL.md`），拷进去即可被发现；
+宿主若要求显式启用，在它的技能/agent 配置里打开这个 skill。
+也可以完全不用 skill 机制，直接 `python3 scripts/clash.py <子命令>` 当普通命令行工具用。
+
 
 ## 配置
 

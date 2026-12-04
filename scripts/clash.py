@@ -6,8 +6,8 @@
 认证: Authorization: Bearer <secret>。secret 为静态值，无过期/续期问题，
 脚本每次调用自动读取配置。纯标准库实现，零依赖。
 
-注意：mode / close 属于影响全局或破坏性操作，QwenPaw governance 已配置
-ask 审批规则，需用户人工确认才会真正执行。
+注意：mode / close 属于影响全局或破坏性操作，本脚本不做任何确认，直接发请求。
+需要审批保护请交给宿主层的审批机制，或人工执行。
 """
 import argparse
 import json

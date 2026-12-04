@@ -59,7 +59,9 @@ python3 <skill_dir>/scripts/clash.py <子命令> [参数]
 | `mode <rule\|global\|direct>` | 切换全局模式，影响**所有**流量走向 | `clash.py mode global` |
 | `close <id\|all>` | 断开连接；`all` 会中断全部现有连接/传输 | `clash.py close all` |
 
-> 这两类命令已配置 QwenPaw governance ask 规则，执行前会弹审批窗口，批准才真正生效。
+> **这两条命令没有内置审批保护**，脚本会直接发请求、立即生效。是否弹窗确认取决于宿主：
+> 带 governance/审批机制的宿主会拦一道，多数 CLI agent 默认直接执行。
+> 交给自动流程之前，先确认当前宿主的行为；不确定就自己手动跑。
 
 ## 输出
 
